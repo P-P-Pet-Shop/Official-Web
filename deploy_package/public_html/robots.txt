@@ -9,3 +9,4 @@ Disallow: /order-confirmation
 Disallow: /tracking
 
 Sitemap: https://pandppetshop.lk/sitemap.xml
+

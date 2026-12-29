@@ -42,6 +42,7 @@ cp backend/database/database.sql "$DEPLOY_DIR/database.sql"
 # 5. Create Zip Archive if zip is installed
 echo "[3/4] Creating ZIP package for cPanel File Manager upload..."
 if command -v zip >/dev/null 2>&1; then
+    rm -f pandp_petshop_cpanel_package.zip
     (cd "$DEPLOY_DIR" && zip -r -q "../pandp_petshop_cpanel_package.zip" .)
     echo "✓ Created archive: pandp_petshop_cpanel_package.zip"
 else
