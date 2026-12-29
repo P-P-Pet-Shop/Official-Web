@@ -162,9 +162,23 @@ const categories = [
           <h1 class="text-4xl md:text-5xl font-extrabold mb-4">
             Quality Care & Supplies <br/>for Your Beloved Pets
           </h1>
-          <p class="text-white/90 text-base md:text-lg">
+          <p class="text-white/90 text-base md:text-lg mb-6">
             Browse our full range of nutritious pet foods, veterinary care essentials, and premium accessories. Free delivery in Colombo for orders over Rs. 15,000!
           </p>
+          <div class="flex flex-wrap items-center gap-3">
+            <a href="https://bit.ly/online-order-pickme" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#FFC107] hover:bg-yellow-400 text-black font-extrabold text-sm px-6 py-3 rounded-full shadow-sm transition">
+              <span>Order on PickMe Market</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+            <a href="https://bit.ly/online-petshop-order" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#00B14F] hover:bg-green-700 text-white font-extrabold text-sm px-6 py-3 rounded-full shadow-sm transition">
+              <span>Order on Uber Eats</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
         </div>
         <div class="absolute -right-10 -bottom-10 opacity-15 text-white pointer-events-none">
           <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" class="w-96 h-96">
@@ -268,21 +282,29 @@ const categories = [
                   </div>
                 </div>
 
-                <button 
-                  class="add-to-cart-btn bg-[#00B14F] hover:bg-green-700 text-white p-2.5 rounded-full shadow-sm transition active:scale-95 flex items-center justify-center shrink-0"
-                  data-id={p.id}
-                  data-name={p.name}
-                  data-price={p.price}
-                  data-sku={p.sku}
-                  data-slug={p.slug}
-                  data-image={p.image}
-                  title="Add to cart"
-                  aria-label="Add to cart"
-                >
-                  <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-5 h-5">
-                    <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
-                  </svg>
-                </button>
+                <div class="flex items-center gap-2 shrink-0">
+                  <button 
+                    class="add-to-cart-btn bg-gray-100 hover:bg-gray-200 text-gray-800 p-2.5 rounded-full shadow-sm transition active:scale-95 flex items-center justify-center shrink-0"
+                    data-id={p.id}
+                    data-name={p.name}
+                    data-price={p.price}
+                    data-sku={p.sku}
+                    data-slug={p.slug}
+                    data-image={p.image}
+                    title="Add to cart"
+                    aria-label="Add to cart"
+                  >
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+                    </svg>
+                  </button>
+                  <button 
+                    class="order-now-btn bg-[#D9782D] hover:bg-[#b86120] text-white text-xs font-bold px-4 py-2.5 rounded-full shadow-sm transition active:scale-95 shrink-0"
+                    data-name={p.name}
+                  >
+                    Order
+                  </button>
+                </div>
               </div>
             </div>
           </div>
@@ -317,6 +339,7 @@ const categories = [
 
 <script>
   import { addToCart } from '../../scripts/cart';
+  import { showOnlineOrderDevelopmentAlert } from '../../scripts/orderAlert';
 
   let activeCategory = 'all';
   let searchQuery = '';
@@ -440,6 +463,15 @@ const categories = [
         });
 
         showToast(name);
+      });
+    });
+
+    // Order Now buttons -> SweetAlert notice + PickMe Market button
+    document.querySelectorAll('.order-now-btn').forEach((btn) => {
+      btn.addEventListener('click', (e) => {
+        e.preventDefault();
+        const target = e.currentTarget as HTMLElement;
+        showOnlineOrderDevelopmentAlert({ itemName: target.dataset.name });
       });
     });
   });

@@ -34,9 +34,14 @@ import '../styles/global.css';
             <p class="text-gray-500 text-sm max-w-md mx-auto mb-6">
               Looks like you haven't added any pet food or accessories yet. Explore our shop to find the best treats and supplies for your companion!
             </p>
-            <a href="/shop" class="inline-flex items-center gap-2 bg-[#D9782D] hover:bg-[#b86120] text-white font-bold px-8 py-3.5 rounded-full transition shadow-sm">
-              Explore Shop
-            </a>
+            <div class="flex flex-wrap items-center justify-center gap-3">
+              <a href="/shop" class="inline-flex items-center gap-2 bg-[#D9782D] hover:bg-[#b86120] text-white font-bold px-8 py-3.5 rounded-full transition shadow-sm">
+                Explore Shop
+              </a>
+              <a href="https://bit.ly/online-order-pickme" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#FFC107] hover:bg-yellow-500 text-black font-extrabold px-8 py-3.5 rounded-full transition shadow-sm">
+                Order on PickMe Market
+              </a>
+            </div>
           </div>
         </div>
 
@@ -83,13 +88,39 @@ import '../styles/global.css';
             </p>
           </div>
 
-          <a 
-            href="/checkout" 
-            id="checkout-cta-btn"
-            class="block w-full bg-[#00B14F] hover:bg-green-700 text-white font-bold text-center py-4 rounded-2xl transition shadow-sm active:scale-95"
-          >
-            Proceed to Checkout
-          </a>
+          <div class="space-y-3">
+            <a 
+              href="/checkout" 
+              id="checkout-cta-btn"
+              class="block w-full bg-[#D9782D] hover:bg-[#b86120] text-white font-bold text-center py-4 rounded-2xl transition shadow-sm active:scale-95"
+            >
+              Proceed to Checkout
+            </a>
+
+            <a 
+              href="https://bit.ly/online-order-pickme" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 w-full bg-[#FFC107] hover:bg-yellow-500 text-black font-extrabold text-center py-3.5 rounded-2xl transition shadow-sm active:scale-95 text-sm"
+            >
+              <span>Order on PickMe Market</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+
+            <a 
+              href="https://bit.ly/online-petshop-order" 
+              target="_blank" 
+              rel="noopener noreferrer"
+              class="flex items-center justify-center gap-2 w-full bg-[#00B14F] hover:bg-green-700 text-white font-extrabold text-center py-3.5 rounded-2xl transition shadow-sm active:scale-95 text-sm"
+            >
+              <span>Order on Uber Eats</span>
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+              </svg>
+            </a>
+          </div>
 
           <div class="space-y-2 pt-2 text-xs text-gray-500 border-t border-gray-100">
             <div class="flex items-center gap-2">

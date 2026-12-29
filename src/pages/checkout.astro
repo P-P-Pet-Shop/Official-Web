@@ -214,6 +214,34 @@ import '../styles/global.css';
                 <span id="co-total" class="text-2xl font-black text-[#D9782D]">Rs. 0.00</span>
               </div>
             </div>
+
+            <div class="border-t border-gray-100 pt-4 space-y-2.5">
+              <p class="text-xs text-gray-500 font-medium text-center">
+                Prefer instant delivery? Order directly via:
+              </p>
+              <a 
+                href="https://bit.ly/online-order-pickme" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 w-full bg-[#FFC107] hover:bg-yellow-500 text-black font-extrabold py-3.5 rounded-2xl transition shadow-sm text-sm"
+              >
+                <span>Order on PickMe Market</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+              <a 
+                href="https://bit.ly/online-petshop-order" 
+                target="_blank" 
+                rel="noopener noreferrer"
+                class="flex items-center justify-center gap-2 w-full bg-[#00B14F] hover:bg-green-700 text-white font-extrabold py-3.5 rounded-2xl transition shadow-sm text-sm"
+              >
+                <span>Order on Uber Eats</span>
+                <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="2.5" stroke="currentColor" class="w-4 h-4">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5L21 12m0 0l-7.5 7.5M21 12H3" />
+                </svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
@@ -224,8 +252,9 @@ import '../styles/global.css';
 </html>
 
 <script>
-  import { getCart, clearCart } from '../scripts/cart';
+  import { getCart } from '../scripts/cart';
   import { apiRequest } from '../scripts/api';
+  import { showOnlineOrderDevelopmentAlert } from '../scripts/orderAlert';
 
   async function initCheckout() {
     const cart = getCart();
@@ -291,50 +320,10 @@ import '../styles/global.css';
     form?.addEventListener('submit', async (e) => {
       e.preventDefault();
       if (errorBanner) errorBanner.classList.add('hidden');
-      if (submitBtn) {
-        submitBtn.disabled = true;
-        submitBtn.innerHTML = '<span>Processing Order Securely...</span>';
-      }
 
-      const formData = new FormData(form);
-      const payload = {
-        customer_name: formData.get('customer_name'),
-        customer_phone: formData.get('customer_phone'),
-        customer_email: formData.get('customer_email'),
-        delivery_district: formData.get('delivery_district'),
-        delivery_city: formData.get('delivery_city'),
-        delivery_address: formData.get('delivery_address'),
-        delivery_instructions: formData.get('delivery_instructions'),
-        payment_method: formData.get('payment_method'),
-        items: cart.map(item => ({
-          product_id: item.productId,
-          variant_id: item.variantId,
-          quantity: item.quantity
-        }))
-      };
-
-      const res = await apiRequest('/checkout', {
-        method: 'POST',
-        body: JSON.stringify(payload)
-      });
-
-      if (res.success && res.data) {
-        clearCart();
-        const orderNumber = res.data.order_number;
-        const token = res.data.tracking_token;
-        window.location.href = `/order-confirmation?order=${encodeURIComponent(orderNumber)}&token=${encodeURIComponent(token)}`;
-      } else {
-        if (submitBtn) {
-          submitBtn.disabled = false;
-          submitBtn.innerHTML = '<span>Place Order</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>';
-        }
-        if (errorBanner) {
-          const errMsg = res.message || (res.errors ? Object.values(res.errors).join(', ') : 'Order creation failed.');
-          errorBanner.textContent = errMsg;
-          errorBanner.classList.remove('hidden');
-          errorBanner.scrollIntoView({ behavior: 'smooth' });
-        }
-      }
+      // Direct online ordering is currently under development:
+      // Show SweetAlert notice with PickMe Market & Uber Eats ordering buttons.
+      showOnlineOrderDevelopmentAlert();
     });
   }
 
