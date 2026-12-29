@@ -2,6 +2,7 @@
 // Import your components and assets
 import Navbar from '../components/navbar.astro';
 import Footer from '../components/footer.astro';
+import SEOHead from '../components/SEOHead.astro';
 import dogsHero from '../assets/herodogs.png';
 import puppyImg from '../assets/puppy.jpg';
 import kittenImg from '../assets/kitten.jpg';
@@ -66,13 +67,42 @@ const features = [
   }
 ];
 
+const petStoreSchema = {
+  "@context": "https://schema.org",
+  "@type": "PetStore",
+  "name": "P&P Pet Shop",
+  "url": "https://pandppetshop.lk",
+  "logo": "https://pandppetshop.lk/favicon-192x192.png",
+  "image": "https://pandppetshop.lk/og-image.png",
+  "telephone": "+94773405315",
+  "priceRange": "Rs.",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "No 22, Galle Road",
+    "addressLocality": "Mount Lavinia",
+    "addressRegion": "Colombo",
+    "addressCountry": "LK"
+  },
+  "sameAs": [
+    "https://web.facebook.com/pandppetshop",
+    "https://bit.ly/online-order-pickme",
+    "https://bit.ly/online-petshop-order"
+  ]
+};
+
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>P&P Pet Shop</title>
+    <SEOHead
+      title="P&P Pet Shop | Pets, Pet Food & Accessories in Sri Lanka"
+      description="Your pet's happiness starts here. Discover healthy puppies, kittens, birds, hamsters, and top-brand pet food & accessories at P&P Pet Shop in Mount Lavinia, Sri Lanka. Order via PickMe Market or Uber Eats."
+      keywords="P&P Pet Shop, pet shop Sri Lanka, Mount Lavinia pet shop, puppies Sri Lanka, kittens, dog food, cat food, pet accessories, PickMe Market, Uber Eats"
+      canonicalPath="/"
+      noindex={Astro.url.pathname.replace(/\/$/, '') === '/home'}
+      structuredData={petStoreSchema}
+    />
   </head>
   <body class="bg-white font-sans antialiased text-gray-900">
     

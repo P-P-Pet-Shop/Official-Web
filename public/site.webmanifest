@@ -1,0 +1,21 @@
+{
+  "name": "P&P Pet Shop",
+  "short_name": "P&P Pet Shop",
+  "description": "Your trusted partner in pet parenting in Mount Lavinia, Sri Lanka. Healthy companions, pet food, medicines, and accessories.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#D9782D",
+  "icons": [
+    {
+      "src": "/favicon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    }
+  ]
+}

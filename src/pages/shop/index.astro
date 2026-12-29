@@ -1,6 +1,7 @@
 ---
 import Navbar from '../../components/navbar.astro';
 import Footer from '../../components/footer.astro';
+import SEOHead from '../../components/SEOHead.astro';
 import '../../styles/global.css';
 
 // Initial curated catalogue items matching our database seeder
@@ -143,11 +144,14 @@ const categories = [
 ];
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Shop Online - P&P Pet Shop | Mount Lavinia</title>
+    <SEOHead
+      title="Shop Online | P&P Pet Shop - Mount Lavinia, Sri Lanka"
+      description="Shop nutritious dog food, cat food, bird seeds, small pet supplies, medicines, and accessories in LKR at P&P Pet Shop. Order fast via PickMe Market or Uber Eats."
+      keywords="buy pet food online Sri Lanka, dog food price LKR, cat food Sri Lanka, pet accessories, PickMe Market P&P Pet Shop"
+    />
   </head>
   <body class="bg-gray-50 font-sans text-gray-900 min-h-screen flex flex-col">
     <Navbar />

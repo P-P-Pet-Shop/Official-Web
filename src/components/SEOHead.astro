@@ -1,0 +1,70 @@
+---
+export interface Props {
+  title?: string;
+  description?: string;
+  keywords?: string;
+  image?: string;
+  type?: 'website' | 'article' | 'product';
+  canonicalPath?: string;
+  noindex?: boolean;
+  structuredData?: Record<string, any> | null;
+}
+
+const siteUrl = Astro.site?.toString().replace(/\/$/, '') || 'https://pandppetshop.lk';
+const {
+  title = 'P&P Pet Shop | Pets, Pet Food & Accessories in Sri Lanka',
+  description = 'Discover healthy puppies, kittens, birds, hamsters, quality pet foods, medicines, and accessories at P&P Pet Shop in Mount Lavinia, Sri Lanka. Order via PickMe Market or Uber Eats.',
+  keywords = 'P&P Pet Shop, pet shop Sri Lanka, Mount Lavinia pet shop, dog food Sri Lanka, cat food, puppies for sale Sri Lanka, kittens, pet accessories, PickMe Market pet shop, Uber Eats pet shop',
+  image = '/og-image.png',
+  type = 'website',
+  canonicalPath,
+  noindex = false,
+  structuredData = null,
+} = Astro.props;
+
+const pathname = canonicalPath ?? Astro.url.pathname;
+const canonicalUrl = `${siteUrl}${pathname === '/' ? '/' : pathname.replace(/\/$/, '')}`;
+const ogImageUrl = image.startsWith('http') ? image : `${siteUrl}${image.startsWith('/') ? image : `/${image}`}`;
+---
+
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="generator" content={Astro.generator} />
+
+<!-- Primary SEO Meta Tags -->
+<title>{title}</title>
+<meta name="title" content={title} />
+<meta name="description" content={description} />
+<meta name="keywords" content={keywords} />
+<meta name="author" content="P&P Pet Shop" />
+<meta name="theme-color" content="#D9782D" />
+<meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
+<link rel="canonical" href={canonicalUrl} />
+
+<!-- Favicons & App Icons -->
+<link rel="icon" href="/favicon.ico" sizes="any" />
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
+<link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png" />
+<link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
+
+<!-- Open Graph / Facebook -->
+<meta property="og:type" content={type} />
+<meta property="og:site_name" content="P&P Pet Shop" />
+<meta property="og:locale" content="en_LK" />
+<meta property="og:url" content={canonicalUrl} />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:image" content={ogImageUrl} />
+<meta property="og:image:alt" content={title} />
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:url" content={canonicalUrl} />
+<meta name="twitter:title" content={title} />
+<meta name="twitter:description" content={description} />
+<meta name="twitter:image" content={ogImageUrl} />
+
+{structuredData && (
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+)}

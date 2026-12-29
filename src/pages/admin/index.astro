@@ -1,13 +1,17 @@
 ---
 import '../../styles/global.css';
 import logo from '../../assets/100002.png';
+import SEOHead from '../../components/SEOHead.astro';
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Admin Dashboard - P&P Pet Shop</title>
+    <SEOHead
+      title="Admin Dashboard | P&P Pet Shop"
+      description="P&P Pet Shop store administration portal."
+      noindex={true}
+    />
   </head>
   <body class="bg-gray-100 font-sans text-gray-900 min-h-screen">
     <!-- Admin Topbar -->

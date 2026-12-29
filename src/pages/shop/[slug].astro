@@ -1,6 +1,7 @@
 ---
 import Navbar from '../../components/navbar.astro';
 import Footer from '../../components/footer.astro';
+import SEOHead from '../../components/SEOHead.astro';
 import '../../styles/global.css';
 
 export function getStaticPaths() {
@@ -185,13 +186,32 @@ export function getStaticPaths() {
 }
 
 const { product } = Astro.props;
+const productSchema = {
+  "@context": "https://schema.org",
+  "@type": "Product",
+  "name": product.name,
+  "sku": product.sku,
+  "description": product.short_desc,
+  "category": product.category_name,
+  "offers": {
+    "@type": "Offer",
+    "priceCurrency": "LKR",
+    "price": product.price,
+    "availability": product.stock > 0 ? "https://schema.org/InStock" : "https://schema.org/OutOfStock"
+  }
+};
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{product.name} - P&P Pet Shop</title>
+    <SEOHead
+      title={`${product.name} | P&P Pet Shop`}
+      description={product.short_desc}
+      keywords={`${product.name}, ${product.category_name}, pet supplies Sri Lanka, P&P Pet Shop`}
+      type="product"
+      structuredData={productSchema}
+    />
   </head>
   <body class="bg-gray-50 font-sans text-gray-900 min-h-screen flex flex-col">
     <Navbar />

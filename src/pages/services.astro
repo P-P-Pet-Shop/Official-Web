@@ -1,6 +1,7 @@
 ---
 import Navbar from '../components/navbar.astro';
 import Footer from '../components/footer.astro';
+import SEOHead from '../components/SEOHead.astro';
 import servicesHero from '../assets/aboutpic.png'; // Reusing your hero image
 import foodDogs from '../assets/fooddogs.png';
 import illdog from '../assets/illdog.png';
@@ -19,11 +20,14 @@ const healthFeatures = ["Health-checked", "Vaccinated", "Socialized for home env
 const foodFeatures = ["Top local and international brands", "Food for all life stages", "Delivered via Uber Eats & PickMe Market"];
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Services - P&P Pet Shop</title>
+    <SEOHead
+      title="Pet Services & Online Food Delivery | P&P Pet Shop"
+      description="Everything your pet needs in one place — pet sales & adoption, pet medicines, accessories, and fast pet food delivery via PickMe Market and Uber Eats."
+      keywords="pet services Sri Lanka, pet food delivery Colombo, PickMe Market pet shop, Uber Eats pet shop, pet adoption Mount Lavinia"
+    />
   </head>
   <body class="bg-white font-sans antialiased text-gray-900 overflow-x-hidden">
     <Navbar />

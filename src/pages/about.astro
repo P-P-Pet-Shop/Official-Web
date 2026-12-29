@@ -2,6 +2,7 @@
 // Import your components and assets
 import Navbar from '../components/navbar.astro';
 import Footer from '../components/footer.astro';
+import SEOHead from '../components/SEOHead.astro';
 import aboutPic from '../assets/aboutpic.png';
 import aboutDetails from '../assets/aboutdetails.jpg';
 import g1 from '../assets/g1.jpg';
@@ -33,11 +34,14 @@ const reasons = [
 
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>About Us - P&P Pet Shop</title>
+    <SEOHead
+      title="About Us | P&P Pet Shop - Mount Lavinia, Sri Lanka"
+      description="Learn about P&P Pet Shop in Mount Lavinia, Sri Lanka — trusted by hundreds of pet parents for healthy pets, quality pet foods, medicines, accessories, and caring guidance."
+      keywords="About P&P Pet Shop, Mount Lavinia pet store, Sri Lanka pet care, trusted pet shop"
+    />
   </head>
   <body class="bg-white font-sans antialiased text-gray-900 overflow-x-hidden">
     

@@ -1,0 +1,11 @@
+User-agent: *
+Allow: /
+
+Disallow: /admin/
+Disallow: /api/
+Disallow: /cart
+Disallow: /checkout
+Disallow: /order-confirmation
+Disallow: /tracking
+
+Sitemap: https://pandppetshop.lk/sitemap.xml

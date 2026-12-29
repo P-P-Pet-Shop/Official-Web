@@ -1,6 +1,7 @@
 ---
 import Navbar from '../components/navbar.astro';
 import Footer from '../components/footer.astro';
+import SEOHead from '../components/SEOHead.astro';
 import galleryCat from '../assets/gallerycat.png';
 
 // 1. Import Curated Covers (as requested)
@@ -41,11 +42,14 @@ const galleryData = Object.fromEntries(
 );
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Gallery - P&P Pet Shop</title>
+    <SEOHead
+      title="Pet & Product Gallery | P&P Pet Shop"
+      description="Explore our gallery of healthy dogs, cats, birds, rabbits, hamsters, pet foods, medicines, and accessories at P&P Pet Shop in Sri Lanka."
+      keywords="P&P Pet Shop gallery, puppies photos Sri Lanka, kittens, birds, hamsters, pet food brands"
+    />
   </head>
   <body class="bg-white font-sans text-gray-900">
     <Navbar />
