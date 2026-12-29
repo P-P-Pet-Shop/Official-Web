@@ -327,3 +327,4 @@ try {
     echo "✗ Seeding failed: " . $e->getMessage() . "\n";
     exit(1);
 }
+

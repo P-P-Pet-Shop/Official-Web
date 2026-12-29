@@ -46,3 +46,4 @@ class Logger
         self::write('audit', 'AUDIT', $action, $details);
     }
 }
+

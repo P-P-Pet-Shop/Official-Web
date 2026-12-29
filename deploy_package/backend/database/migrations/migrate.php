@@ -35,3 +35,4 @@ try {
     echo "✗ Migration failed: " . $e->getMessage() . "\n";
     exit(1);
 }
+

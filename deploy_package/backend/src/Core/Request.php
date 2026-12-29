@@ -116,3 +116,4 @@ class Request
         return $this->routeParams[$key] ?? $default;
     }
 }
+

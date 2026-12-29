@@ -352,3 +352,4 @@ class AdminController
         return Response::success(null, 'Settings saved successfully');
     }
 }
+

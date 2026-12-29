@@ -13,3 +13,4 @@ return [
     'timezone' => Config::get('timezone', 'Asia/Colombo'),
     'session_lifetime' => (int)Config::get('session_lifetime', 7200),
 ];
+

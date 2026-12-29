@@ -64,3 +64,4 @@ class ProductController
         return Response::success($result['items'], 'Featured products');
     }
 }
+

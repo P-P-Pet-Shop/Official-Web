@@ -28,3 +28,4 @@ class CurrencyHelper
         return Config::get('currency', 'LKR');
     }
 }
+

@@ -59,3 +59,4 @@ try {
 } finally {
     CronLock::release($lockKey);
 }
+

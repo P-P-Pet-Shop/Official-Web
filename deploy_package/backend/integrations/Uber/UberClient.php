@@ -132,3 +132,4 @@ class UberClient
         return $this->request('DELETE', $endpoint, [], $headers);
     }
 }
+

@@ -70,3 +70,4 @@ class UberDirectDeliveryAdapter
         return $this->client->get("/v1/customers/{$customerId}/deliveries/{$deliveryId}");
     }
 }
+

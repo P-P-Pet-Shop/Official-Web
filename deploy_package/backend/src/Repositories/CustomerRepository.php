@@ -102,3 +102,4 @@ class CustomerRepository
         return (int)$this->db->lastInsertId();
     }
 }
+

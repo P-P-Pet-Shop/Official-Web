@@ -132,3 +132,4 @@ class Router
         return Response::json($response);
     }
 }
+

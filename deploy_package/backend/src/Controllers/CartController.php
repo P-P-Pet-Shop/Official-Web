@@ -27,3 +27,4 @@ class CartController
         return Response::success($result, 'Cart calculated successfully');
     }
 }
+

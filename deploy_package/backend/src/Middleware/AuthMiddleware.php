@@ -33,3 +33,4 @@ class AuthMiddleware
         return null;
     }
 }
+

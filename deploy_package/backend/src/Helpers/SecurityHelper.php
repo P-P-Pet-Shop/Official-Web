@@ -31,3 +31,4 @@ class SecurityHelper
         return $data;
     }
 }
+

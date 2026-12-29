@@ -80,3 +80,4 @@ class Session
         return hash_equals($_SESSION['_csrf_token'], $token);
     }
 }
+

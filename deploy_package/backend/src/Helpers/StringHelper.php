@@ -40,3 +40,4 @@ class StringHelper
         return htmlspecialchars(trim($text), ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8');
     }
 }
+

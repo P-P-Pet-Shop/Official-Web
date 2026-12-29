@@ -103,3 +103,4 @@ class AuthService
         return base64_decode(strtr($data, '-_', '+/'));
     }
 }
+

@@ -134,3 +134,4 @@ class AuthController
         return Response::success(null, 'Admin logged out successfully');
     }
 }
+

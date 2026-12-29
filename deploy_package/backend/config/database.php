@@ -11,3 +11,4 @@ return [
     'pass' => Config::get('db_pass', ''),
     'charset' => Config::get('db_charset', 'utf8mb4'),
 ];
+

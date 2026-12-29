@@ -15,3 +15,4 @@ return [
     'external_order_injection_approved' => (bool)Config::get('uber_external_order_injection_approved', false),
     'direct_enabled' => (bool)Config::get('uber_direct_enabled', false),
 ];
+

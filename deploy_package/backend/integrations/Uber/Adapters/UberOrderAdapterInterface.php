@@ -25,3 +25,4 @@ interface UberOrderAdapterInterface
      */
     public function cancelOrder(string $externalOrderId, string $reason): bool;
 }
+

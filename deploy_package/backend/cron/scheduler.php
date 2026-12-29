@@ -52,3 +52,4 @@ if ($hour === 3 && $minute === 0) {
 }
 
 echo "=== Scheduler Run Complete ===\n";
+

@@ -208,3 +208,4 @@ class ProductRepository
         return $stmt->execute(['id' => $id]);
     }
 }
+

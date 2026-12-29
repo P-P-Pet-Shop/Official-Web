@@ -26,3 +26,4 @@ class CategoryController
         return Response::success($categories, 'Categories retrieved successfully');
     }
 }
+
